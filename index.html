@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>轨道不良：赛博铁头功 — 2.5D 横版街头群架</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="arcade-shell">
+    <header class="cabinet-bar">
+      <div class="cabinet-title">
+        <span class="badge">ORBIT BANCHO 921</span>
+        <span class="cn-title">轨道不良：赛博铁头功 · 横版清版群架</span>
+      </div>
+      <div class="cabinet-controls">
+        <button id="btn-bgm" class="mini-btn" title="开关背景音乐">♪ BGM: 开</button>
+        <button id="btn-sfx" class="mini-btn" title="开关音效">🔊 音效: 开</button>
+        <button id="btn-crt" class="mini-btn" title="开关复古扫描线">📺 扫描线: 开</button>
+        <button id="btn-help" class="mini-btn" title="操作说明">? 操作表</button>
+      </div>
+    </header>
+
+    <main id="stage-frame">
+      <canvas id="game-canvas" width="480" height="270"></canvas>
+      <div id="crt-overlay" class="crt-on"></div>
+    </main>
+
+    <footer class="key-strip">
+      <span><b>1P</b>：<code>WASD</code> 上下左右走位(双击<code>A/D</code>冲刺) · <code>Space</code> 跳 · <code>J</code> 轻击/捡东西 · <code>K</code> 重击/扔武器 · <code>L</code> 防御/弹反 · <code>U</code> 必杀 · <code>T</code> 嘲讽</span>
+      <span><b>2P合作</b>：<code>方向键</code> 移动 · <code>RShift/0</code> 跳 · <code>1/N</code> 轻击 · <code>2/M</code> 重击 · <code>3/,</code> 防御 · <code>4/.</code> 必杀</span>
+      <span><code>ESC</code> 暂停</span>
+    </footer>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="help-modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2>🕹️ 2.5D 横版街头群架 · 操作与武器说明</h2>
+        <button id="btn-close-help" class="close-btn">✕</button>
+      </div>
+      <div class="modal-grid">
+        <div>
+          <h3>1P 键位（单人 / 双人合作）</h3>
+          <ul>
+            <li><code>W A S D</code>：街道内上下左右 2.5D 自由走位（双击 <code>A/D</code> 喷气冲刺）</li>
+            <li><code>Space</code>：跳跃（空中按 <code>J/K</code> 触发双脚飞踹）</li>
+            <li><code>J</code>：轻攻击三连击；靠近地上<b>武器或拉面</b>时自动拾取/吃掉</li>
+            <li><code>K</code>：重击击飞（拿武器时为<b>挥舞重砸或投掷</b>，保龄球式撞翻一排人！）</li>
+            <li><code>L</code>：抱头防御（挨打瞬间按出<b>精准电磁弹反</b>，震飞四周敌人 + 暴涨能量！）</li>
+            <li><code>U</code> 或 <code>I</code>：满能量释放<b>角色专属搞笑科幻必杀</b></li>
+            <li><code>T</code>：原地耍帅嘲讽（少量回能，气死小混混）</li>
+          </ul>
+        </div>
+        <div>
+          <h3>街区互动 &amp; 2P 合作键位</h3>
+          <ul>
+            <li><b>奇葩武器</b>：等离子拖把（超长横扫）、激光扳手（砸出火星）、<b>鼓包充电宝</b>（扔出去连环爆炸！）、发光拉面碗</li>
+            <li><b>路边设施</b>：打爆太空贩卖机/霓虹垃圾桶，会掉出<b>量子拉面</b>和<b>电烤肠</b>回血！</li>
+            <li><b>2P 移动</b>：<code>↑ ↓ ← →</code>（双击左右冲刺）</li>
+            <li><b>2P 跳跃</b>：<code>右 Shift</code> 或 <code>小键盘 0</code></li>
+            <li><b>2P 出招</b>：<code>1/N</code> 轻击拾取 · <code>2/M</code> 重击投掷 · <code>3/,</code> 防御弹反 · <code>4/.</code> 必杀 · <code>5//</code> 嘲讽</li>
+          </ul>
+        </div>
+      </div>
+      <div class="modal-tips">
+        <b>💡 街头群殴秘诀：</b>
+        1. 别被小混混左右包夹，多用 <code>W/S</code> 上下错位拉扯！
+        2. 轻击 <code>J → J → K</code> 打飞敌人时，飞出去的倒霉蛋还能<b>把后面一整排同伙撞倒</b>（保龄球效应）！
+        3. 看到右上角闪烁 <b>GO →</b> 箭头时，往右走到下一片街区继续开干！
+      </div>
+    </div>
+  </div>
+
+  <script src="src/constants.js"></script>
+  <script src="src/audio.js"></script>
+  <script src="src/effects.js"></script>
+  <script src="src/stages.js"></script>
+  <script src="src/sprites.js"></script>
+  <script src="src/fighter.js"></script>
+  <script src="src/ai.js"></script>
+  <script src="src/game.js"></script>
+</body>
+</html>
